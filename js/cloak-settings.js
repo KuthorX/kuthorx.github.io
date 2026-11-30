@@ -8,8 +8,8 @@
  *   2. 噪声类环境声本来就该无缝、无限长 —— 一段噪声 buffer 循环天然没有接缝，代价 0 字节；
  *   3. 不用为素材处理授权。
  *
- * 「一进来就有」在浏览器里要打折扣：Chrome / Safari / Firefox 都禁止未经手势的有声自动播放。
- * 所以加载就试；能响就响；被拦就退到「点一下开关」，不假装在响；两项设置都记在 localStorage。
+ * 默认关闭：阅读面保持安静，玩家点开开关才响；两项设置都记在 localStorage，
+ * 开启后跨章浏览会尝试续播，若被浏览器自动播放策略拦下则在首次交互时接上。
  */
 (function () {
   'use strict';
@@ -25,7 +25,8 @@
   var volumeText = root.querySelector('[data-cloak-settings-volume-text]');
   var note = root.querySelector('[data-cloak-settings-note]');
 
-  var STORAGE_KEY = 'kuthorx-blog:ambience';
+  var STORAGE_KEY = 'kuthorx-blog:ambience:v2';
+  var LEGACY_STORAGE_KEY = 'kuthorx-blog:ambience';
   /* 音量 100% 对应这个增益。
      `MAX_GAIN` 不是拍出来的：用 `OfflineAudioContext` 在真实 Chromium 里把同一张
      音频图按 master = 1 渲染一遍，量得原始 RMS = 0.1656，再按「100% ≈ −22 dBFS」
@@ -42,28 +43,41 @@
   var ctx = null;
   var master = null;
   var running = false;
-  var state = { on: true, volume: DEFAULT_VOLUME };
+  var state = { on: false, volume: DEFAULT_VOLUME };
 
   /* ---------- 设置项 ---------- */
+
+  function clampVolume(value) {
+    return Math.max(0, Math.min(100, value));
+  }
 
   function load() {
     var raw = null;
     try {
       raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        /* v1 首次进页就会自动把 `on: true` 写进 localStorage，污染了未主动开启的浏览器；
+           迁移时仅保留旧版调过的音量，`on` 律回退为默认关闭，并清理旧键。 */
+        var legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          try {
+            var legacyParsed = JSON.parse(legacy);
+            if (legacyParsed && typeof legacyParsed === 'object' && typeof legacyParsed.volume === 'number') {
+              state.volume = clampVolume(legacyParsed.volume);
+            }
+          } catch (error) {}
+          window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+        }
+        return;
+      }
     } catch (error) {
-      return;
-    }
-    if (!raw) return;
-    if (raw === 'on' || raw === 'off') {
-      /* 旧格式（这个设置项刚做出来时只存了 'on' / 'off'）。 */
-      state.on = raw === 'on';
       return;
     }
     try {
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         if (typeof parsed.on === 'boolean') state.on = parsed.on;
-        if (typeof parsed.volume === 'number') state.volume = Math.max(0, Math.min(100, parsed.volume));
+        if (typeof parsed.volume === 'number') state.volume = clampVolume(parsed.volume);
       }
     } catch (error) {
       /* 坏数据就当没存过。 */
@@ -304,7 +318,7 @@
     });
   }
 
-  /* 「一进来就有」：先试着直接响。用户上次关掉过就不再试 —— 那是他的选择。 */
+  /* 默认关闭；仅在玩家主动开启过（localStorage 记录为 on）时尝试跨页续播。 */
   if (state.on) start();
   else paint();
 })();
