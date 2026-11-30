@@ -1,0 +1,707 @@
+/* 苍绿之眼 · 外传《石头、剪刀、五》（0xA4_0）专属互动机关样式
+ *
+ * 严格沿用 cloak-instrument.css 的仪器语言：#050806 底 + 4px 扫描线 + --cloak-line 细边 + 0 圆角。
+ * 只在 front matter 声明了 `rsf: true` 的页面加载。
+ */
+
+/* ---------- 通用仪器容器 ---------- */
+
+.rsf-widget {
+  margin: var(--spacing-lg) 0 var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--cloak-text);
+  background-color: var(--cloak-ink);
+  background-image: repeating-linear-gradient(
+    0deg,
+    oklch(90% 0.08 155 / 0.035) 0,
+    oklch(90% 0.08 155 / 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  border: 1px solid var(--cloak-line);
+  border-radius: 0;
+  font-family: var(--font-code);
+  font-size: var(--font-size-sm);
+}
+
+.rsf-widget__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--cloak-line);
+}
+
+.rsf-widget__eyebrow {
+  color: var(--cloak-green);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rsf-widget__meta {
+  color: var(--cloak-dim);
+  font-size: 0.72rem;
+}
+
+.rsf-widget__desc {
+  margin: 0 0 var(--spacing-md);
+  color: var(--cloak-text);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.rsf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  color: var(--cloak-green);
+  background: transparent;
+  border: 1px solid var(--cloak-green-shadow);
+  border-radius: 0;
+  font-family: var(--font-code);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.rsf-btn:hover:not(:disabled) {
+  color: var(--cloak-ink);
+  background: var(--cloak-green);
+  border-color: var(--cloak-green);
+}
+
+.rsf-btn:focus-visible {
+  outline: 2px solid var(--cloak-green);
+  outline-offset: 2px;
+}
+
+.rsf-btn:disabled {
+  color: var(--cloak-dim);
+  border-color: var(--cloak-line);
+  cursor: default;
+  opacity: 0.7;
+}
+
+.rsf-btn[aria-pressed="true"],
+.rsf-btn.is-active {
+  color: var(--cloak-ink);
+  background: var(--cloak-green);
+  border-color: var(--cloak-green);
+}
+
+.rsf-btn--danger {
+  color: oklch(74% 0.13 28);
+  border-color: oklch(48% 0.11 28);
+}
+
+.rsf-btn--danger:hover:not(:disabled) {
+  color: var(--cloak-ink);
+  background: oklch(70% 0.15 28);
+  border-color: oklch(70% 0.15 28);
+}
+
+.rsf-btn--copper {
+  color: oklch(78% 0.09 58);
+  border-color: oklch(48% 0.08 58);
+}
+
+.rsf-btn--copper:hover:not(:disabled) {
+  color: var(--cloak-ink);
+  background: oklch(76% 0.10 58);
+  border-color: oklch(76% 0.10 58);
+}
+
+.rsf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.rsf-log {
+  margin-top: var(--spacing-sm);
+  padding: 0.55rem 0.75rem;
+  color: var(--cloak-text);
+  background: #08110e;
+  border-left: 2px solid var(--cloak-green-shadow);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.rsf-log[data-tone="warn"] {
+  color: oklch(80% 0.10 68);
+  border-left-color: oklch(68% 0.12 68);
+}
+
+.rsf-log[data-tone="alert"] {
+  color: oklch(78% 0.13 26);
+  border-left-color: oklch(62% 0.16 26);
+}
+
+.rsf-log[data-tone="ok"] {
+  color: var(--cloak-green-strong);
+  border-left-color: var(--cloak-green);
+}
+
+/* ---------- 1. 后台回收站 ---------- */
+
+.rsf-trash__list {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.rsf-trash__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: #08110e;
+  border: 1px solid var(--cloak-line);
+  transition: opacity 200ms ease;
+}
+
+.rsf-trash__item.is-clearing {
+  opacity: 0.15;
+}
+
+.rsf-trash__item.is-cleared {
+  color: var(--cloak-dim);
+  border-style: dashed;
+}
+
+.rsf-trash__pid {
+  color: var(--cloak-green);
+  margin-right: 0.5rem;
+}
+
+.rsf-trash__item.is-cleared .rsf-trash__pid {
+  color: var(--cloak-dim);
+}
+
+.rsf-trash__prio {
+  padding: 0.05rem 0.4rem;
+  color: oklch(78% 0.12 58);
+  border: 1px solid oklch(46% 0.09 58);
+  font-size: 0.7rem;
+}
+
+/* ---------- 2. 猜拳台（课桌 / K-0122 / 周六岔路口 / 天台崩塌） ---------- */
+
+.rsf-rps__stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  padding: 0.75rem;
+  background: #08110e;
+  border: 1px solid var(--cloak-line);
+  text-align: center;
+}
+
+.rsf-rps__side-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--cloak-dim);
+  font-size: 0.72rem;
+}
+
+.rsf-rps__hand {
+  display: block;
+  color: var(--cloak-green-strong);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: var(--font-weight-bold);
+  min-height: 1.8em;
+}
+
+.rsf-rps__vs {
+  color: var(--cloak-dim);
+  font-size: 0.8rem;
+}
+
+/* ---------- 3. 遮挡试纸（数学作业本末页） ---------- */
+
+.rsf-paper__sheet {
+  position: relative;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: var(--spacing-md);
+  color: #1c2420;
+  background: #dde4dc;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 27px,
+    rgba(44, 70, 55, 0.14) 27px,
+    rgba(44, 70, 55, 0.14) 28px
+  );
+  border: 1px solid var(--cloak-green-shadow);
+  font-family: var(--font-body);
+}
+
+.rsf-paper__split {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(28, 36, 32, 0.28);
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+}
+
+.rsf-paper__line-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  background: rgba(255, 255, 255, 0.38);
+  font-size: 1.55rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.16em;
+  user-select: none;
+  overflow: hidden;
+}
+
+.rsf-paper__prefix {
+  display: inline-block;
+  color: #1c2420;
+}
+
+.rsf-paper__target {
+  position: relative;
+  display: inline-block;
+  min-width: 1.35em;
+  text-align: center;
+  color: #102419;
+}
+
+.rsf-paper__target.is-exposed {
+  color: #0d5c37;
+}
+
+.rsf-paper__target.is-jitter {
+  animation: rsf-half-frame 140ms steps(2, end) 2;
+}
+
+@keyframes rsf-half-frame {
+  0% { transform: translate(2px, -1px); opacity: 0.55; }
+  50% { transform: translate(-2px, 1px); opacity: 0.85; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+.rsf-paper__hand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  background: #0c1713;
+  border-right: 2px solid var(--cloak-green);
+  color: var(--cloak-green);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  transition: width 90ms linear;
+}
+
+.rsf-paper__slider-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.rsf-paper__range {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--cloak-green);
+  cursor: pointer;
+}
+
+/* ---------- 4. 实时规则拦截试验箱 ---------- */
+
+.rsf-intercept__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.rsf-intercept__input {
+  flex: 1 1 14rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  color: var(--cloak-green-strong);
+  background: #08110e;
+  border: 1px solid var(--cloak-green-shadow);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  caret-color: var(--cloak-green);
+}
+
+.rsf-intercept__input:focus-visible {
+  outline: 2px solid var(--cloak-green);
+  outline-offset: 2px;
+  border-color: var(--cloak-green);
+}
+
+.rsf-intercept__input.is-mutated {
+  border-color: oklch(68% 0.16 26);
+}
+
+.rsf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.rsf-chip {
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  color: var(--cloak-dim);
+  background: #08110e;
+  border: 1px solid var(--cloak-line);
+  border-radius: 0;
+  font-family: var(--font-code);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.rsf-chip:hover {
+  color: var(--cloak-green);
+  border-color: var(--cloak-green-shadow);
+}
+
+.rsf-chip:focus-visible {
+  outline: 2px solid var(--cloak-green);
+  outline-offset: 2px;
+}
+
+/* ---------- 5. 旧档案室铁皮抽屉 ---------- */
+
+.rsf-drawer__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.rsf-drawer__panel {
+  padding: 0.85rem 1rem;
+  background: #08110e;
+  border: 1px solid var(--cloak-line);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.rsf-drawer__panel[hidden] {
+  display: none;
+}
+
+.rsf-drawer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.rsf-record-card {
+  padding: 0.7rem 0.85rem;
+  background: var(--cloak-ink);
+  border: 1px solid var(--cloak-line);
+}
+
+.rsf-record-card__id {
+  color: var(--cloak-green);
+  font-family: var(--font-code);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 0.35rem;
+}
+
+.rsf-record-card__blank {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  color: oklch(80% 0.13 26);
+  border: 1px solid oklch(55% 0.14 26);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+}
+
+.rsf-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+}
+
+.rsf-ledger th,
+.rsf-ledger td {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--cloak-line);
+  text-align: left;
+}
+
+.rsf-ledger th {
+  color: var(--cloak-dim);
+  background: var(--cloak-ink);
+}
+
+.rsf-stamp {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  color: oklch(74% 0.18 24);
+  border: 1.5px solid oklch(64% 0.18 24);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+}
+
+/* ---------- 6. 凯特琳的双面草稿纸 ---------- */
+
+.rsf-flip__card {
+  position: relative;
+  min-height: 6.5rem;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: var(--spacing-sm);
+  color: #1c2420;
+  background: #dde4dc;
+  border: 1px solid var(--cloak-green-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: transform 240ms ease, background-color 240ms ease;
+}
+
+.rsf-flip__card.is-back {
+  background: #cdd7cd;
+}
+
+.rsf-flip__side-tag {
+  color: #3c5447;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.rsf-flip__writing {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.18em;
+}
+
+.rsf-flip__writing--back {
+  text-align: right;
+  color: #0d5c37;
+}
+
+/* ---------- 7. K-0122 147 处底噪波形分析仪 ---------- */
+
+.rsf-wave__stage {
+  margin-bottom: var(--spacing-sm);
+  background: #040705;
+  border: 1px solid var(--cloak-line);
+  overflow: hidden;
+}
+
+.rsf-wave__canvas {
+  display: block;
+  width: 100%;
+  height: 170px;
+}
+
+.rsf-wave__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  margin: var(--spacing-sm) 0;
+  color: var(--cloak-dim);
+  font-size: 0.78rem;
+}
+
+.rsf-wave__stats strong {
+  color: var(--cloak-green);
+}
+
+.rsf-wave__stats strong.is-alert {
+  color: oklch(74% 0.17 25);
+}
+
+/* ---------- 8. 底层符号校验终端 ---------- */
+
+.rsf-verify__screen {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  margin-bottom: var(--spacing-sm);
+  padding: 1.25rem;
+  background: #020303;
+  border: 1px solid var(--cloak-line);
+  color: #f4f6f4;
+  font-family: var(--font-body);
+  font-size: 1.7rem;
+  letter-spacing: 0.16em;
+}
+
+.rsf-verify__glyph {
+  display: inline-block;
+  min-width: 1.2em;
+  text-align: center;
+}
+
+.rsf-verify__screen.is-gaze .rsf-verify__glyph {
+  color: var(--cloak-green);
+  animation: rsf-glyph-flicker 900ms steps(2, end) infinite;
+}
+
+@keyframes rsf-glyph-flicker {
+  0%, 72%, 100% { opacity: 1; transform: translateX(0); }
+  78% { opacity: 0.55; transform: translateX(1.5px); }
+  86% { opacity: 0.9; transform: translateX(-1px); }
+}
+
+/* ---------- 9. 抛石分昼夜 ---------- */
+
+.rsf-stone__stage {
+  margin-bottom: var(--spacing-sm);
+  background: #040705;
+  border: 1px solid var(--cloak-line);
+  overflow: hidden;
+}
+
+.rsf-stone__canvas {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+/* 抛出石头后，页面顶栏多出一道极细的昼夜分界线 */
+html[data-rsf-sky="split"] .chapter-page .article-header {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #dde4dc 0%, #dde4dc 49.6%, var(--cloak-green) 50%, #17241e 50.4%, #17241e 100%) 1;
+}
+
+/* ---------- 剧情门控与淡入过渡 ---------- */
+
+.rsf-gate,
+.rsf-stuck-beat {
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+.rsf-gate.is-entering,
+.rsf-stuck-beat.is-entering {
+  opacity: 0;
+}
+
+.rsf-gate[hidden],
+.rsf-stuck-beat[hidden] {
+  display: none;
+}
+
+/* ---------- 跨世界线邮件弹窗（𑁧𑁧） ---------- */
+
+.rsf-mail {
+  margin: var(--spacing-lg) 0 var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: #070d0a;
+  border: 1px solid var(--cloak-green-shadow);
+  font-family: var(--font-code);
+  font-size: var(--font-size-sm);
+}
+
+.rsf-mail__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--cloak-line);
+  color: var(--cloak-green);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+.rsf-mail__meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 var(--spacing-sm);
+  color: var(--cloak-dim);
+}
+
+.rsf-mail__meta dd {
+  margin: 0;
+  color: var(--cloak-text);
+}
+
+.rsf-mail__body {
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--cloak-line);
+  color: var(--cloak-text);
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+
+.rsf-mail__next {
+  margin-top: var(--spacing-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- 响应式与减弱动态 ---------- */
+
+@media (max-width: 640px) {
+  .rsf-widget {
+    padding: var(--spacing-md);
+  }
+
+  .rsf-drawer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rsf-paper__line-wrap {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsf-paper__target.is-jitter,
+  .rsf-verify__screen.is-gaze .rsf-verify__glyph {
+    animation: none !important;
+  }
+
+  .rsf-paper__hand,
+  .rsf-flip__card,
+  .rsf-trash__item,
+  .rsf-gate,
+  .rsf-stuck-beat {
+    transition: none !important;
+  }
+}

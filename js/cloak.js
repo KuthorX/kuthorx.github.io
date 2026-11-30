@@ -178,6 +178,9 @@
         gated.push(caseElement);
         return;
       }
+      if (caseElement.getAttribute('data-cloak-optional') === 'true') {
+        return;
+      }
       total += 1;
       if (complete) completed += 1;
     });
