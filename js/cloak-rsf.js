@@ -1023,14 +1023,17 @@
 
       if (log) {
         if (!zoomed && !showDots) {
+          log.hidden = false;
           log.setAttribute('data-tone', '');
           log.textContent = T.waveLog0;
         } else if (zoomed && !showDots) {
+          log.hidden = false;
           log.setAttribute('data-tone', 'warn');
           log.textContent = T.waveLog1;
         } else {
-          log.setAttribute('data-tone', 'alert');
-          log.textContent = T.waveLog2 + (clears > 0 ? T.waveAuditExtra(clears) : '');
+          log.hidden = true;
+          log.setAttribute('data-tone', '');
+          log.textContent = '';
         }
       }
       draw();
