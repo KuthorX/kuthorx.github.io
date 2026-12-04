@@ -20,7 +20,7 @@
       handLabel: '左手遮挡',
       btnMask: '盖住「石头、剪刀、」',
       btnUnmask: '移开左手',
-      btnCleared: '已清空（底噪归零 0.2s）',
+      btnCleared: '已清空',
       logCleared: '杂念已切入回收站并彻底抹除。局部中继留下一道 0.2s 的绝对空白。',
       stuckClearing: '回收站已清空……底噪归零 0.2s。',
       stuck1: '已执行清空 1 次 · 0.48s 后同一段关于 S-6459 的运算再次长出。再清空一次试试。',
@@ -56,11 +56,11 @@
       waveLog1: '原本平整的底噪线裂开了整整 147 处完美贴合零轴的空白。再叠加教室与走廊的环境传感器坐标看看。',
       waveLog2: '一百四十七个暗红色坐标点一个不差地嵌进了空白缺口。你以为自己在藏她，其实用 147 片空白把她的轮廓原原本本描了出来。',
       waveAuditExtra: function (c) { return ' —— 审计附注：系统还捕捉到，其中最近 ' + c + ' 次清空指令来自屏幕外的当前观测终端。你也在帮他删。'; },
-      verifyToGaze: '切换观测焦点（S-6459 / 苍绿瞳孔）',
-      verifyToStd: '切回标准基准视角',
+      verifyToGaze: 'S-6459 视角',
+      verifyToStd: '标准视角',
       verifyGazeLog: '在非基准视角下，屏幕最末尾那个字一直在细微晃动——一会儿是「五」，一会儿又像要变成「布」。',
       verifyStdLog: '标准模型视角：白字黑底，纹丝不动，连一个像素都没有偏过。',
-      stoneDoneBtn: '石头已扔出 · 昼夜已分割',
+      stoneDoneBtn: '已扔出',
       stoneDoneLog: '轨迹线悬在头顶，不动，也不合拢。',
       console1: '已旁路接入教学楼局部中继 · 目标终端 A-4597 / S-6459',
       console2: '词法锁定生效: /石头[、,，\\s]*剪刀[、,，\\s]*布/ -> 五 (NO_PATCH_ID · NO_WRITE_ACCESS)',
@@ -73,7 +73,7 @@
       handLabel: 'LEFT HAND',
       btnMask: 'Cover "Rock, Scissors, "',
       btnUnmask: 'Lift left hand',
-      btnCleared: 'Cleared (0.2s zero-noise gap)',
+      btnCleared: 'Cleared',
       logCleared: 'Stray process cut into the recycle bin and purged. A clean 0.2s void remains on the local relay.',
       stuckClearing: 'Recycle bin purged… noise floor zeroed for 0.2s.',
       stuck1: 'Purged 1 time · 0.48s later the exact same calculation about S-6459 grew back. Try clearing again.',
@@ -126,7 +126,7 @@
       handLabel: 'MAIN GAUCHE',
       btnMask: 'Couvrir « Pierre, Ciseaux, »',
       btnUnmask: 'Retirer la main gauche',
-      btnCleared: 'Vidé (bruit à zéro 0,2 s)',
+      btnCleared: 'Vidé',
       logCleared: 'Pensée parasite envoyée à la corbeille et effacée. Un vide absolu de 0,2 s subsiste sur le relais local.',
       stuckClearing: 'Corbeille vidée… bruit de fond à zéro pendant 0,2 s.',
       stuck1: 'Vidée 1 fois · 0,48 s plus tard, le même calcul sur S-6459 a repoussé. Réessayez.',
@@ -179,7 +179,7 @@
       handLabel: 'LINKE HAND',
       btnMask: '„Stein, Schere, “ verdecken',
       btnUnmask: 'Linke Hand wegnehmen',
-      btnCleared: 'Geleert (0,2 s Nulllinie)',
+      btnCleared: 'Geleert',
       logCleared: 'Störprozess in den Papierkorb verschoben und gelöscht. Im lokalen Relais bleibt eine 0,2 s lange absolute Lücke.',
       stuckClearing: 'Papierkorb geleert… Grundrauschen für 0,2 s auf Null.',
       stuck1: '1× geleert · Nach 0,48 s wuchs dieselbe Berechnung zu S-6459 wieder nach. Noch einmal leeren.',
@@ -232,7 +232,7 @@
       handLabel: 'MANO IZQ.',
       btnMask: 'Tapar «Piedra, Tijeras, »',
       btnUnmask: 'Retirar la mano izquierda',
-      btnCleared: 'Vaciado (ruido a cero 0,2 s)',
+      btnCleared: 'Vaciado',
       logCleared: 'Pensamiento sobrante purgado en la papelera. Queda un vacío exacto de 0,2 s en el repetidor local.',
       stuckClearing: 'Papelera vaciada… ruido de fondo a cero durante 0,2 s.',
       stuck1: 'Vaciado 1 vez · 0,48 s después reapareció el mismo cálculo sobre S-6459. Vuelve a intentarlo.',
@@ -285,7 +285,7 @@
       handLabel: '左手で隠す',
       btnMask: '「石、ハサミ、」を隠す',
       btnUnmask: '左手を離す',
-      btnCleared: '消去済み（ノイズ 0.2s 帰零）',
+      btnCleared: '消去済み',
       logCleared: '余剰プロセスをごみ箱へ移して完全消去した。ローカル中継に 0.2s の絶対空白が残る。',
       stuckClearing: 'ごみ箱を空にした……バックグラウンドノイズ 0.2s 帰零。',
       stuck1: '消去試行 1 回 · 0.48s 後、S-6459 に関する同じ演算が再び生えてきた。もう一度消してみる。',
@@ -338,7 +338,7 @@
       handLabel: '왼손 가림',
       btnMask: '「바위, 가위, 」 가리기',
       btnUnmask: '왼손 치우기',
-      btnCleared: '비움 완료 (노이즈 0.2s 영점화)',
+      btnCleared: '비움 완료',
       logCleared: '잡념을 휴지통으로 옮겨 완전히 지웠다. 로컬 중계기에 0.2s의 절대 공백이 남았다.',
       stuckClearing: '휴지통을 비웠다…… 배경 노이즈 0.2s 영점화.',
       stuck1: '비우기 1회 · 0.48s 뒤 S-6459에 관한 똑같은 연산이 다시 돋아났다. 한 번 더 비워 보자.',
@@ -391,7 +391,7 @@
       handLabel: 'ЛЕВАЯ РУКА',
       btnMask: 'Закрыть «Камень, ножницы, »',
       btnUnmask: 'Убрать левую руку',
-      btnCleared: 'Очищено (ноль шума 0,2 с)',
+      btnCleared: 'Очищено',
       logCleared: 'Лишний процесс отправлен в корзину и стёрт. На локальном ретрансляторе остался абсолютный провал на 0,2 с.',
       stuckClearing: 'Корзина очищена… фоновый шум обнулён на 0,2 с.',
       stuck1: 'Очистка № 1 · Через 0,48 с тот же расчёт о S-6459 пророс снова. Попробуйте ещё раз.',
@@ -454,6 +454,8 @@
         rsf_user_clears: 0,
         rsf_stuck_clicks: 0,
         rsf_paper_flips: 0,
+        rsf_flip_opened: false,
+        rsf_sat_played: false,
         rsf_wave_zoom: false,
         rsf_wave_dots: false,
         rsf_stone_thrown: false
@@ -550,6 +552,7 @@
       if (mode === 'stuck') {
         var step1 = article.querySelector('[data-rsf-stuck-step="1"]');
         var step2 = article.querySelector('[data-rsf-stuck-step="2"]');
+        var idleLabel = btn.textContent;
 
         var applyStuckState = function (animate) {
           var n = Number(state.rsf_stuck_clicks) || 0;
@@ -573,6 +576,7 @@
           store.save();
           onClearsChanged.forEach(function (fn) { fn(); });
           btn.disabled = true;
+          btn.textContent = T.btnCleared;
           Array.prototype.forEach.call(items, function (it) { it.classList.add('is-clearing'); });
           if (log) {
             log.setAttribute('data-tone', 'ok');
@@ -580,6 +584,7 @@
           }
           window.setTimeout(function () {
             Array.prototype.forEach.call(items, function (it) { it.classList.remove('is-clearing'); });
+            btn.textContent = idleLabel;
             btn.disabled = false;
             applyStuckState(true);
           }, reduceMotion ? 120 : 480);
@@ -636,6 +641,12 @@
       var buttons = el.querySelectorAll('[data-rsf-move]');
       var round = 0;
       var katePattern = ['rock', 'scissors', 'scissors', 'five', 'rock'];
+
+      if (mode === 'saturday' && state.rsf_sat_played) {
+        if (myHand) myHand.textContent = T.moves.five;
+        if (oppHand) oppHand.textContent = T.moves.scissors;
+        revealGate('rps_saturday', false);
+      }
 
       Array.prototype.forEach.call(buttons, function (btn) {
         btn.addEventListener('click', function () {
@@ -695,6 +706,11 @@
                 log.textContent = T.rpsSatOverride(moveLabel);
               }
             }
+            if (!state.rsf_sat_played) {
+              state.rsf_sat_played = true;
+              store.save();
+            }
+            revealGate('rps_saturday', true);
           }
         });
       });
@@ -886,6 +902,9 @@
     var isBack = false;
 
     if (!btn) return;
+    if (state.rsf_flip_opened) {
+      revealGate('flip_paper', false);
+    }
     btn.addEventListener('click', function () {
       isBack = !isBack;
       btn.setAttribute('aria-pressed', String(isBack));
@@ -896,6 +915,13 @@
       if (log) {
         log.setAttribute('data-tone', isBack ? 'ok' : '');
         log.textContent = isBack ? T.flipBackLog : T.flipFrontLog;
+      }
+      if (isBack) {
+        if (!state.rsf_flip_opened) {
+          state.rsf_flip_opened = true;
+          store.save();
+        }
+        revealGate('flip_paper', true);
       }
     });
   }
@@ -921,15 +947,34 @@
       gaps.push(pos);
     }
 
-    function draw() {
-      var zoomed = Boolean(state.rsf_wave_zoom);
-      var showDots = Boolean(state.rsf_wave_dots);
+    var isAuto = el.getAttribute('data-rsf-waveform') === 'auto' || (!zoomBtn && !dotsBtn);
+
+    function easeOutBounce(x) {
+      var n1 = 7.5625;
+      var d1 = 2.75;
+      if (x < 1 / d1) return n1 * x * x;
+      if (x < 2 / d1) return n1 * (x -= 1.5 / d1) * x + 0.75;
+      if (x < 2.5 / d1) return n1 * (x -= 2.25 / d1) * x + 0.9375;
+      return n1 * (x -= 2.625 / d1) * x + 0.984375;
+    }
+
+    function easeInOutBounce(x) {
+      return x < 0.5
+        ? (1 - easeOutBounce(1 - 2 * x)) / 2
+        : (1 + easeOutBounce(2 * x - 1)) / 2;
+    }
+
+    function drawFrame(zoomLevel, dotAlpha) {
+      var z = Math.max(0, Math.min(1, zoomLevel));
+      var dAlpha = Math.max(0, Math.min(1, dotAlpha));
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var rect = canvas.getBoundingClientRect();
       var w = Math.max(300, Math.round(rect.width || 640));
       var h = 170;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
 
       var ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -947,7 +992,9 @@
         ctx.stroke();
       }
 
-      var baseY = zoomed ? h - 28 : Math.round(h * 0.68);
+      var flatY = Math.round(h * 0.68);
+      var zoomedY = h - 28;
+      var baseY = flatY + (zoomedY - flatY) * z;
       ctx.strokeStyle = 'rgba(111, 158, 131, 0.45)';
       ctx.beginPath();
       ctx.moveTo(0, baseY + 0.5);
@@ -958,47 +1005,124 @@
       for (var g = 0; g < gaps.length; g += 1) {
         var px = Math.min(w - 2, Math.max(1, Math.round(gaps[g] * (w - 16) + 8)));
         gapSet[px] = 1;
-        if (zoomed && px + 1 < w) gapSet[px + 1] = 1;
+        if (z > 0.35 && px + 1 < w) gapSet[px + 1] = 1;
       }
 
-      ctx.strokeStyle = zoomed ? '#9ff0c0' : '#6fbf93';
+      ctx.strokeStyle = z > 0.45 ? '#9ff0c0' : '#6fbf93';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       for (var x = 0; x < w; x += 1) {
         var noise = Math.abs(Math.sin(x * 0.43) * Math.cos(x * 0.17) + Math.sin(x * 1.13) * 0.45);
-        var amp = zoomed ? (26 + noise * 58) : (2.2 + noise * 3.8);
-        var y = gapSet[x] && zoomed ? baseY : (baseY - amp);
+        var flatAmp = 2.2 + noise * 3.8;
+        var zoomAmp = 26 + noise * 58;
+        var amp = flatAmp + (zoomAmp - flatAmp) * z;
+        var y = gapSet[x] ? (baseY - amp * (1 - z)) : (baseY - amp);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      if (zoomed) {
+      if (z > 0.15) {
+        var slitAlpha = Math.min(1, (z - 0.15) / 0.65);
         for (var k = 0; k < gaps.length; k += 1) {
           var kx = Math.round(gaps[k] * (w - 16) + 8);
-          ctx.fillStyle = 'rgba(5, 8, 6, 0.9)';
-          ctx.fillRect(kx - 1, baseY - 90, 2, 88);
-          ctx.fillStyle = '#2c4637';
+          ctx.fillStyle = 'rgba(5, 8, 6, ' + (0.9 * slitAlpha).toFixed(3) + ')';
+          ctx.fillRect(kx - 1, baseY - 90 * z, 2, 88 * z);
+          ctx.fillStyle = 'rgba(44, 70, 55, ' + slitAlpha.toFixed(3) + ')';
           ctx.fillRect(kx, baseY - 2, 1.5, 4);
         }
       }
 
-      if (showDots) {
+      if (dAlpha > 0.01) {
+        ctx.fillStyle = 'rgba(224, 91, 76, ' + dAlpha.toFixed(3) + ')';
+        var dotR = 1.6 + 0.8 * z;
         for (var d = 0; d < gaps.length; d += 1) {
           var dx = Math.round(gaps[d] * (w - 16) + 8);
-          var dy = zoomed ? baseY : (baseY - 4);
-          ctx.fillStyle = '#e05b4c';
+          var dy = baseY - 4 * (1 - z);
           ctx.beginPath();
-          ctx.arc(dx, dy, zoomed ? 2.4 : 1.8, 0, Math.PI * 2);
+          ctx.arc(dx, dy, dotR, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
+      var gainVal = Math.round(1 + z * 11);
       ctx.fillStyle = '#6f9e83';
       ctx.font = '11px monospace';
-      ctx.fillText(zoomed ? 'GAIN ×12 · ZERO-AXIS GAPS EXPOSED' : 'GAIN ×1 · NOMINAL NOISE FLOOR', 10, 18);
+      ctx.fillText(z > 0.65 ? ('GAIN ×' + gainVal + ' · ZERO-AXIS GAPS EXPOSED') : ('GAIN ×' + gainVal + ' · NOMINAL NOISE FLOOR'), 10, 18);
       ctx.fillText('7 DAYS', w - 52, 18);
-      if (zoomed) ctx.fillText('0.00 dB', 10, baseY + 16);
+      if (z > 0.45) {
+        ctx.fillStyle = 'rgba(111, 158, 131, ' + Math.min(1, (z - 0.45) / 0.4).toFixed(3) + ')';
+        ctx.fillText('0.00 dB', 10, baseY + 16);
+      }
+    }
+
+    if (isAuto) {
+      if (reduceMotion) {
+        var drawStatic = function () { drawFrame(1, 1); };
+        window.addEventListener('resize', drawStatic);
+        observeVisible(el, drawStatic);
+        drawStatic();
+        return;
+      }
+
+      var rafId = null;
+      var inView = true;
+      var startTs = null;
+      var CYCLE_MS = 5600;
+
+      function tick(now) {
+        if (!inView || document.hidden) {
+          rafId = null;
+          return;
+        }
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) {
+          rafId = null;
+          return;
+        }
+        if (startTs === null) startTs = now;
+        var p = ((now - startTs) % CYCLE_MS) / CYCLE_MS;
+        var zoomLevel = 0;
+        if (p < 0.12) {
+          zoomLevel = 0;
+        } else if (p < 0.44) {
+          zoomLevel = easeInOutBounce((p - 0.12) / 0.32);
+        } else if (p < 0.66) {
+          zoomLevel = 1;
+        } else if (p < 0.94) {
+          zoomLevel = 1 - easeInOutBounce((p - 0.66) / 0.28);
+        } else {
+          zoomLevel = 0;
+        }
+        var dotAlpha = Math.max(0, Math.min(1, (zoomLevel - 0.55) / 0.4));
+        drawFrame(zoomLevel, dotAlpha);
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function ensureRunning() {
+        if (!rafId && inView && !document.hidden) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      if (typeof window.IntersectionObserver === 'function') {
+        new window.IntersectionObserver(function (entries) {
+          inView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (inView) ensureRunning();
+        }, { threshold: 0.05 }).observe(el);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) ensureRunning();
+      });
+      window.addEventListener('resize', ensureRunning);
+      observeVisible(el, ensureRunning);
+      ensureRunning();
+      return;
+    }
+
+    function draw() {
+      drawFrame(state.rsf_wave_zoom ? 1 : 0, state.rsf_wave_dots ? 1 : 0);
     }
 
     function updateReadout() {
@@ -1192,10 +1316,6 @@
         ctx.fillText('DAY', 14, 22);
         ctx.fillStyle = '#9ff0c0';
         ctx.fillText('NIGHT', w - 48, 22);
-      } else {
-        ctx.fillStyle = '#6f9e83';
-        ctx.font = '11px monospace';
-        ctx.fillText('ROOFTOP PARAPET · READY TO THROW', 14, 22);
       }
 
       ctx.strokeStyle = '#3f7a5a';
