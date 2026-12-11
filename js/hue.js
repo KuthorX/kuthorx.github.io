@@ -140,10 +140,7 @@
 
   function buildDom(root, id, alt, current) {
     root.setAttribute('role', 'group');
-    root.setAttribute('aria-labelledby', id + '_title');
-    var title = el('span', 'cloak-hue__eyebrow', 'HUE / 色相旋钮');
-    title.id = id + '_title';
-    root.appendChild(title);
+    root.setAttribute('aria-label', alt);
 
     var frame = el('div', 'cloak-hue__frame');
     var canvas = el('canvas', 'cloak-hue__canvas');
@@ -180,6 +177,7 @@
 
   function setStatus(ctx, message, state) {
     ctx.ui.status.textContent = message;
+    ctx.ui.status.hidden = !message;
     if (state) ctx.ui.status.setAttribute('data-state', state);
     else ctx.ui.status.removeAttribute('data-state');
   }
@@ -251,7 +249,7 @@
 
   function announce(ctx) {
     window.clearTimeout(ctx.statusTimer);
-    ctx.statusTimer = window.setTimeout(function () { setStatus(ctx, describe(ctx)); }, STATUS_DELAY_MS);
+    ctx.statusTimer = window.setTimeout(function () { setStatus(ctx, ''); }, STATUS_DELAY_MS);
   }
 
   function setHue(ctx, value) {
@@ -325,7 +323,7 @@
       enable(ctx);
       syncControls(ctx);
       render(ctx);
-      setStatus(ctx, describe(ctx) + '。拖动滑块，或用方向键转动。');
+      setStatus(ctx, '');
     };
     image.onerror = function () {
       fail(ctx, '图片载入失败，请检查网络后刷新页面重试。');

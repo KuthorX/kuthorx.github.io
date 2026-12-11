@@ -253,12 +253,12 @@
   }
 
   function buildDom(root, id, src, offset) {
-    root.appendChild(el('span', 'cvr-decoder__eyebrow', 'CVR / DECODER'));
     var loader = buildLoader(root, id, src);
 
-    var status = el('p', 'cvr-decoder__status', '请载入一段录音。');
+    var status = el('p', 'cvr-decoder__status', '');
     status.id = id + '_status';
     status.setAttribute('aria-live', 'polite');
+    status.hidden = true;
     root.appendChild(status);
 
     var canvas = el('canvas', 'cvr-decoder__canvas');
@@ -282,6 +282,7 @@
 
   function setStatus(ctx, message, state) {
     ctx.ui.status.textContent = message;
+    ctx.ui.status.hidden = !message;
     if (state) {
       ctx.ui.status.setAttribute('data-state', state);
     } else {
