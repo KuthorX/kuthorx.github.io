@@ -701,6 +701,8 @@
       count: key + '_wrong_count'
     };
     var hints = collectHints(content, key);
+    var maxAttemptsAttr = parseInt(form.getAttribute('data-max-attempts'), 10);
+    var maxAttempts = Number.isFinite(maxAttemptsAttr) && maxAttemptsAttr > 0 ? maxAttemptsAttr : 0;
     return {
       key: key,
       form: form,
@@ -712,6 +714,9 @@
       names: names,
       attempts: createAttemptsLine(form),
       blocks: conditionBlocks(content, names),
+      maxAttempts: maxAttempts,
+      solvedMsg: form.getAttribute('data-solved-msg') || '',
+      exhaustedMsg: form.getAttribute('data-exhausted-msg') || '',
       renderHints: function (wrongCount, solved, fromSubmit) {
         return renderHints(hints, wrongCount, solved, fromSubmit);
       },
@@ -728,13 +733,24 @@
     return Boolean(ctx.state[ctx.names.correct]);
   }
 
+  function isExhausted(ctx) {
+    return ctx.maxAttempts > 0 && wrongCount(ctx) >= ctx.maxAttempts && !isSolved(ctx);
+  }
+
+  function isLocked(ctx) {
+    return isSolved(ctx) || isExhausted(ctx);
+  }
+
   // kind: 'solved' | 'wrong' | 'notice'. Without a message, shows the saved progress.
   function renderAttempts(ctx, message, kind) {
     var text = message || '';
     var state = kind || 'notice';
     if (!text && isSolved(ctx)) {
-      text = '已解开';
+      text = ctx.solvedMsg || '已解开';
       state = 'solved';
+    } else if (!text && isExhausted(ctx)) {
+      text = ctx.exhaustedMsg || '机会已用完';
+      state = 'wrong';
     } else if (!text && wrongCount(ctx) > 0) {
       text = '已答错 ' + wrongCount(ctx) + ' 次';
       state = 'wrong';
@@ -759,11 +775,11 @@
     }
   }
 
-  // A solved puzzle stays solved: its answer can no longer be edited or re-submitted.
+  // A solved (or exhausted) puzzle stays locked: its answer can no longer be edited or re-submitted.
   function renderSolved(ctx) {
-    var solved = isSolved(ctx);
-    ctx.input.readOnly = solved;
-    if (ctx.button) ctx.button.disabled = solved || ctx.pending;
+    var locked = isLocked(ctx);
+    ctx.input.readOnly = locked;
+    if (ctx.button) ctx.button.disabled = locked || ctx.pending;
   }
 
   // While an answer is being hashed the input is locked, so the checked value is the saved one.
@@ -783,7 +799,9 @@
     var unlocked = ctx.renderHints(wrongCount(ctx), isCorrect, true);
     renderSolved(ctx);
     if (isCorrect) {
-      renderAttempts(ctx, '已解开，故事继续。', 'solved');
+      renderAttempts(ctx, ctx.solvedMsg || '已解开，故事继续。', 'solved');
+    } else if (isExhausted(ctx)) {
+      renderAttempts(ctx, ctx.exhaustedMsg || '答案不对，机会已用完。', 'wrong');
     } else {
       renderAttempts(ctx, '答案不对。已答错 ' + wrongCount(ctx) + ' 次' + (unlocked ? ' · 新提示已解锁' : ''), 'wrong');
     }
@@ -792,7 +810,7 @@
 
   function checkAnswer(ctx, event) {
     if (event) event.preventDefault();
-    if (ctx.pending || isSolved(ctx)) return;
+    if (ctx.pending || isLocked(ctx)) return;
 
     var submitted = ctx.input.value;
     ctx.state[ctx.names.user] = submitted;
@@ -823,7 +841,7 @@
   }
 
   function handleInput(ctx) {
-    if (isSolved(ctx)) return;
+    if (isLocked(ctx)) return;
     ctx.state[ctx.names.user] = ctx.input.value;
     if (ctx.state[ctx.names.wrong]) {
       ctx.state[ctx.names.wrong] = false;
